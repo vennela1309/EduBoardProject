@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduBoard – Student Dashboard</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+
+    nav.sidebar {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 1.5rem;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 1.2rem;
+    }
+
+    .sidebar a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .sidebar a:hover {
+      color: #fff;
+    }
+
+    main {
+      padding: 1.5rem;
+    }
+
+ 
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .profile img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+    }
+
+    .notifications {
+      font-size: 1.3rem;
+      color: #555;
+    }
+
+  
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #1e40af;
+    }
+
+    section {
+      background: #fff;
+      padding: 1.3rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.8rem;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    tr:not(:last-child) {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .progress-bar {
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 10px;
+    }
+
+    .progress {
+      height: 100%;
+      background: #2563eb;
+    }
+
+
+    .deadlines ul {
+      list-style: none;
+    }
+
+    .deadlines li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .date-badge {
+      background: #2563eb;
+      color: #fff;
+      padding: 0.6rem;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 60px;
+    }
+
+    .date-badge span {
+      display: block;
+      font-size: 0.75rem;
+    }
+
+    .profile-card p {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .profile-card strong {
+      color: #1e40af;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      nav.sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header.topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+    <nav class="sidebar">
+      <h2>EduBoard</h2>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="#"><i class="fa-solid fa-book"></i> Subjects</a></li>
+        <li><a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a></li>
+        <li><a href="#"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+      </ul>
+    </nav>
+
+    <main>
+
+    
+      <header class="topbar">
+        <div class="profile">
+          <img src="https://via.placeholder.com/100" alt="Student Avatar">
+          <h3>John Doe</h3>
+        </div>
+        <div class="notifications">
+          <i class="fa-solid fa-bell" aria-label="Notifications"></i>
+        </div>
+      </header>
+
+      <section class="cards">
+        <article class="card">
+          <h3>GPA</h3>
+          <p>3.75</p>
+        </article>
+        <article class="card">
+          <h3>Attendance</h3>
+          <p>92%</p>
+        </article>
+        <article class="card">
+          <h3>Assignments Due</h3>
+          <p>3</p>
+        </article>
+        <article class="card">
+          <h3>Total Credits</h3>
+          <p>120</p>
+        </article>
+      </section>
+
+     
+      <section>
+        <h2>Subject Progress</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Completion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mathematics</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 80%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Computer Science</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 90%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Physics</td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 65%"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="deadlines">
+        <h2>Upcoming Deadlines</h2>
+        <ul>
+          <li>
+            <div class="date-badge">
+              12
+              <span>Oct</span>
+            </div>
+            <p>Math Assignment Submission</p>
+          </li>
+          <li>
+            <div class="date-badge">
+              18
+              <span>Oct</span>
+            </div>
+            <p>Physics Lab Report</p>
+          </li>
+        </ul>
+      </section>
+
+    
+      <section class="profile-card">
+        <h2>Student Profile</h2>
+        <p><strong>Name:</strong> John Doe</p>
+        <p><strong>Roll No:</strong> CS2025-014</p>
+        <p><strong>Email:</strong> john.doe@example.com</p>
+        <p><strong>College:</strong> ABC Institute of Technology</p>
+        <p><strong>Department:</strong> Computer Science</p>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
